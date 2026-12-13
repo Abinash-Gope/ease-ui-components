@@ -1,28 +1,28 @@
-// Navbar.tsx
 import { Slot } from "@radix-ui/react-slot";
-import React, { forwardRef, useEffect, useRef } from "react";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Menu, X } from "lucide-react";
+import gsap from "gsap";
 import { cn } from "@/libs/utils";
 import { entranceAnimations } from "@/libs/animations/entranceAnimation";
 import { hoverAnimations } from "@/libs/animations/hoverAnimation";
-import gsap from "gsap";
-import { Button } from "../Button";
 
 const navbarVariants = cva(
-  `w-full flex items-center justify-between px-6 py-4 rounded-md border border-gray-200 transition-all`,
+  "w-full flex items-center justify-between px-6 rounded-md border border-gray-200 transition-all relative",
   {
     variants: {
       variant: {
-        dark: "bg-slate-900 text-white",
-        light: "bg-white text-gray-800 shadow",
-        primary: "bg-indigo-600 text-white",
-        glass: "backdrop-blur-md bg-white/10 text-white border border-white/20",
+        dark: "bg-slate-900 text-white border-slate-700",
+        light: "bg-white text-gray-800 shadow-sm",
+        primary: "bg-indigo-600 text-white border-indigo-500",
+        glass:
+          "backdrop-blur-md bg-white/10 text-white border border-white/20 shadow-sm",
       },
       size: {
         default: "h-16",
-        sm: "h-12",
+        sm: "h-12 text-sm",
         lg: "h-20",
-        xl: "h-24",
+        xl: "h-24 text-lg",
       },
     },
     defaultVariants: {
@@ -32,12 +32,23 @@ const navbarVariants = cva(
   }
 );
 
-interface NavbarProps
+export interface NavbarLink {
+  label: string;
+  href: string;
+  active?: boolean;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}
+
+export interface NavbarProps
   extends React.HTMLAttributes<HTMLElement>,
     VariantProps<typeof navbarVariants> {
   asChild?: boolean;
   animation?: keyof typeof entranceAnimations;
   hoverAnimation?: keyof typeof hoverAnimations;
+  logo?: React.ReactNode;
+  links?: NavbarLink[];
+  actions?: React.ReactNode;
+  sticky?: boolean;
 }
 
 const Navbar = forwardRef<HTMLElement, NavbarProps>(
@@ -49,12 +60,18 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
       asChild = false,
       animation = "fadeIn",
       hoverAnimation = "none",
+      logo = "EaseUI",
+      links = [],
+      actions,
+      sticky = false,
+      children,
       ...props
     },
     ref
   ) => {
     const Comp = asChild ? Slot : "nav";
     const navbarRef = useRef<HTMLElement | null>(null);
+    const [mobileOpen, setMobileOpen] = useState(false);
 
     useEffect(() => {
       if (!navbarRef.current || animation === "none") return;
@@ -62,15 +79,17 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
     }, [animation]);
 
     const handleMouseEnter = () => {
-      hoverAnimations[hoverAnimation]?.(navbarRef.current!);
+      if (!navbarRef.current || hoverAnimation === "none") return;
+      hoverAnimations[hoverAnimation]?.(navbarRef.current);
     };
 
     const handleMouseLeave = () => {
+      if (!navbarRef.current || hoverAnimation === "none") return;
       gsap.to(navbarRef.current, {
         scale: 1,
         rotation: 0,
         y: 0,
-        duration: 0.1,
+        duration: 0.15,
       });
     };
 
@@ -82,20 +101,99 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
           else if (ref)
             (ref as React.MutableRefObject<HTMLElement | null>).current = node;
         }}
-        className={cn(navbarVariants({ variant, size }), className)}
+        className={cn(
+          navbarVariants({ variant, size }),
+          sticky && "sticky top-0 z-40",
+          className
+        )}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         {...props}
       >
-        <h1>Logo</h1>
-        <div className="flex gap-5">
-          <a href="">Home</a>
-          <a href="">About</a>
-          <a href="">Customer</a>
-        </div>
-        <div>
-          <Button hoverAnimation="none">Profile</Button>
-        </div>
+        {children ? (
+          children
+        ) : (
+          <>
+            <div className="font-bold text-lg tracking-tight shrink-0">
+              {logo}
+            </div>
+
+            {links.length > 0 && (
+              <div className="hidden md:flex items-center gap-6">
+                {links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={link.onClick}
+                    className={cn(
+                      "text-sm font-medium transition-opacity hover:opacity-80",
+                      link.active &&
+                        "underline underline-offset-4 font-semibold"
+                    )}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            <div className="flex items-center gap-3">
+              {actions && (
+                <div className="hidden md:flex items-center gap-2">
+                  {actions}
+                </div>
+              )}
+
+              {(links.length > 0 || actions) && (
+                <button
+                  type="button"
+                  aria-label="Toggle navigation menu"
+                  aria-expanded={mobileOpen}
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                  className="md:hidden p-1.5 rounded-md hover:bg-black/10 transition-colors cursor-pointer"
+                >
+                  {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+                </button>
+              )}
+            </div>
+
+            {mobileOpen && (
+              <div
+                className={cn(
+                  "absolute top-full left-0 right-0 mt-2 p-4 rounded-md border flex flex-col gap-3 md:hidden z-50 shadow-lg",
+                  variant === "dark"
+                    ? "bg-slate-900 text-white border-slate-700"
+                    : variant === "primary"
+                    ? "bg-indigo-600 text-white border-indigo-500"
+                    : "bg-white text-gray-800 border-gray-200"
+                )}
+              >
+                {links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={(e) => {
+                      link.onClick?.(e);
+                      setMobileOpen(false);
+                    }}
+                    className={cn(
+                      "text-sm font-medium py-1 transition-opacity hover:opacity-80",
+                      link.active &&
+                        "underline underline-offset-4 font-semibold"
+                    )}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+                {actions && (
+                  <div className="pt-2 border-t border-current/15">
+                    {actions}
+                  </div>
+                )}
+              </div>
+            )}
+          </>
+        )}
       </Comp>
     );
   }

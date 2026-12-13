@@ -18,7 +18,7 @@ const inputCls = cva(
 );
 
 export interface FloatingLabelProps
-  extends React.InputHTMLAttributes<HTMLInputElement> {
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   label: string;
   size?: "sm" | "md" | "lg";
 }
@@ -26,9 +26,13 @@ export interface FloatingLabelProps
 export const FloatingLabelInput = React.forwardRef<
   HTMLInputElement,
   FloatingLabelProps
->(({ label, size = "md", className, ...props }, ref) => {
+>(({ label, size = "md", className, onChange, onFocus, onBlur, ...props }, ref) => {
   const [focused, setFocused] = useState(false);
-  const filled = !!(props.value ?? props.defaultValue);
+  const [uncontrolledFilled, setUncontrolledFilled] = useState(
+    Boolean(props.defaultValue)
+  );
+  const filled =
+    props.value !== undefined ? String(props.value).length > 0 : uncontrolledFilled;
   const shrink = focused || filled;
   return (
     <div className={wrapper()}>
@@ -37,11 +41,18 @@ export const FloatingLabelInput = React.forwardRef<
         {...props}
         onFocus={(e) => {
           setFocused(true);
-          props.onFocus?.(e);
+          onFocus?.(e);
         }}
         onBlur={(e) => {
           setFocused(false);
-          props.onBlur?.(e);
+          setUncontrolledFilled(e.target.value.length > 0);
+          onBlur?.(e);
+        }}
+        onChange={(e) => {
+          if (props.value === undefined) {
+            setUncontrolledFilled(e.target.value.length > 0);
+          }
+          onChange?.(e);
         }}
         className={cn(inputCls({ size }), className)}
       />

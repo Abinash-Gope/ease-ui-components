@@ -4,7 +4,7 @@ import React from "react";
 import { cn } from "@/libs/utils";
 
 const modalVariants = cva(
-  "fixed inset-0 flex items-center justify-center z-50 transition-all duration-300",
+  "relative z-50 rounded-xl transition-all duration-300",
   {
     variants: {
       variant: {
@@ -96,9 +96,10 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
 
             <div className="flex justify-end gap-3 mt-6">
               <button
+                type="button"
                 onClick={onClose}
                 className={cn(
-                  "px-4 py-2 rounded-md font-medium transition",
+                  "px-4 py-2 rounded-md font-medium transition cursor-pointer",
                   variant === "dark"
                     ? "border border-slate-600 hover:bg-slate-700"
                     : "border border-gray-300 hover:bg-gray-100"
@@ -108,9 +109,10 @@ const Modal = React.forwardRef<HTMLDivElement, ModalProps>(
               </button>
 
               <button
-                onClick={onDone}
+                type="button"
+                onClick={onDone ?? onClose}
                 className={cn(
-                  "px-4 py-2 rounded-md text-white font-medium transition",
+                  "px-4 py-2 rounded-md text-white font-medium transition cursor-pointer",
                   variant === "dark"
                     ? "bg-indigo-500 hover:bg-indigo-600"
                     : "bg-indigo-600 hover:bg-indigo-700"

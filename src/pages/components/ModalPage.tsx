@@ -86,6 +86,7 @@ const [outlineModal, setOutlineModal] = useState(false);
             size="sm"
             isOpen={lightModal}
             onClose={() => setLightModal(false)}
+            onDone={() => setLightModal(false)}
           >
             <h2 className="text-lg font-semibold">Modal Title</h2>
             <p>This is modal content.</p>
@@ -103,6 +104,7 @@ const [outlineModal, setOutlineModal] = useState(false);
             size="lg"
             isOpen={darkModal}
             onClose={() => setDarkModal(false)}
+            onDone={() => setDarkModal(false)}
           >
             <h2 className="text-lg font-semibold">Modal Title</h2>
             <p>This is modal content.</p>
@@ -116,6 +118,7 @@ const [outlineModal, setOutlineModal] = useState(false);
             size="sm"
             isOpen={outlineModal}
             onClose={() => setOutlineModal(false)}
+            onDone={() => setOutlineModal(false)}
           >
             <h2 className="text-lg font-semibold">Modal Title</h2>
             <p>This is modal content.</p>

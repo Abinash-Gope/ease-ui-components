@@ -57,10 +57,10 @@ export const hoverAnimations = {
     });
 
     // Floating inner elements
-    gsap.to(img, { y: -10, scale: 1.05, duration: 0.5, ease: "power3.out" });
-    gsap.to(title, { y: -8, duration: 0.4, ease: "power3.out" });
-    gsap.to(desc, { y: -6, duration: 0.4, ease: "power3.out" });
-    gsap.to(footer, { y: -5, opacity: 1, duration: 0.4, ease: "power3.out" });
+    if (img) gsap.to(img, { y: -10, scale: 1.05, duration: 0.5, ease: "power3.out" });
+    if (title) gsap.to(title, { y: -8, duration: 0.4, ease: "power3.out" });
+    if (desc) gsap.to(desc, { y: -6, duration: 0.4, ease: "power3.out" });
+    if (footer) gsap.to(footer, { y: -5, opacity: 1, duration: 0.4, ease: "power3.out" });
   },
 
   reset: (el: HTMLElement) => {
@@ -78,13 +78,16 @@ export const hoverAnimations = {
       ease: "power3.inOut",
     });
 
-    gsap.to([img, title, desc, footer], {
-      y: 0,
-      scale: 1,
-      opacity: 1,
-      duration: 0.4,
-      ease: "power3.inOut",
-    });
+    const targets = [img, title, desc, footer].filter(Boolean);
+    if (targets.length > 0) {
+      gsap.to(targets, {
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.4,
+        ease: "power3.inOut",
+      });
+    }
   },
 
   wobbleFollow: (el: HTMLElement) => {
