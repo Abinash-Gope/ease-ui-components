@@ -1,22 +1,35 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
 :root {
   --bg-color: #ffffff;
-  --text-color: #000000;
-  --primary-color: #2563eb;
-  /* --card-bg: #f3f4f6; */
+  --text-color: #0f172a;
+  --muted-color: #475569;
+  --primary-color: #4f46e5;
+  --card-bg: #f8fafc;
+  --surface-elevated: #ffffff;
+  --border-color: #e2e8f0;
 }
 
 [data-theme="dark"] {
-  --bg-color: #18181b;
+  --bg-color: #09090b;
   --text-color: #f4f4f5;
-  --primary-color: #3b82f6;
-  --card-bg: #27272a;
+  --muted-color: #a1a1aa;
+  --primary-color: #6366f1;
+  --card-bg: #18181b;
+  --surface-elevated: #111113;
+  --border-color: #27272a;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  transition: background-color 0.25s, color 0.25s;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 @keyframes fadeIn {

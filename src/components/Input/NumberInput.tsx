@@ -72,7 +72,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberProps>(
             type="button"
             aria-label="Increment"
             onClick={handleInc}
-            className="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded cursor-pointer transition-colors"
+            className="px-3 py-1 bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-100 rounded cursor-pointer transition-colors"
           >
             +
           </button>
@@ -80,7 +80,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberProps>(
             type="button"
             aria-label="Decrement"
             onClick={handleDec}
-            className="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded cursor-pointer transition-colors"
+            className="px-3 py-1 bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-100 rounded cursor-pointer transition-colors"
           >
             −
           </button>

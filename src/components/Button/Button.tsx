@@ -17,7 +17,7 @@ interface ButtonProps
 }
 
 const buttonVariants = cva(
-  `inline-flex items-center cursor-pointer justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50`,
+  `inline-flex items-center cursor-pointer justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50`,
   {
     variants: {
       variant: {
@@ -26,10 +26,11 @@ const buttonVariants = cva(
         secondary: "bg-indigo-500 hover:bg-indigo-700 text-white",
         destructive: "bg-red-700 text-white hover:bg-red-900",
         ok: "bg-green-500 hover:bg-green-700",
-        ghost: "bg-gray-50 hover:bg-gray-100 text-gray-700",
-        link: "bg-transparent hover:bg-transparent text-indigo-600",
+        ghost:
+          "bg-gray-50 hover:bg-gray-100 text-gray-700 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-100",
+        link: "bg-transparent hover:bg-transparent text-indigo-600 dark:text-indigo-400",
         outline:
-          "bg-transparent hover:bg-gray-100 text-gray-700 border border-gray-300",
+          "bg-transparent hover:bg-gray-100 text-gray-700 border border-gray-300 dark:text-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800",
       },
       size: {
         default: "px-9 py-3",

@@ -4,7 +4,7 @@ import { cva } from "class-variance-authority";
 
 const wrapper = cva("relative w-full");
 const inputCls = cva(
-  "w-full bg-transparent border-b border-gray-500 pb-2 pt-6 focus:outline-none transition-all",
+  "w-full bg-transparent text-gray-900 dark:text-zinc-100 border-b border-gray-500 dark:border-zinc-600 pb-2 pt-6 focus:outline-none transition-all",
   {
     variants: {
       size: {
@@ -58,7 +58,7 @@ export const FloatingLabelInput = React.forwardRef<
       />
       <label
         className={cn(
-          "absolute left-0 top-2 origin-left text-gray-500 pointer-events-none transform transition-all",
+          "absolute left-0 top-2 origin-left text-gray-500 dark:text-zinc-400 pointer-events-none transform transition-all",
           shrink ? "-translate-y-4 scale-75" : "translate-y-0 scale-100"
         )}
       >

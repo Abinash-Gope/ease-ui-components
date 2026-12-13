@@ -7,13 +7,13 @@ const CarouselPage = () => {
 
 <Carousel variant="light" size="md" showArrows showDots>
   <div className="h-56 flex items-center justify-center bg-indigo-500 text-white text-2xl font-bold">
-    Slide 1 — Smooth GSAP Track
+    Slide 1: Smooth GSAP Track
   </div>
   <div className="h-56 flex items-center justify-center bg-emerald-500 text-white text-2xl font-bold">
-    Slide 2 — Arrow & Dot Controls
+    Slide 2: Arrow & Dot Controls
   </div>
   <div className="h-56 flex items-center justify-center bg-amber-500 text-white text-2xl font-bold">
-    Slide 3 — Keyboard Accessible
+    Slide 3: Keyboard Navigation
   </div>
 </Carousel>`;
 
@@ -109,7 +109,7 @@ const CarouselPage = () => {
         >
           Carousel
         </p>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-gray-600 dark:text-zinc-400">
           An interactive slider with GSAP slide transitions, arrow/dot controls,
           keyboard navigation, and autoplay.
         </p>
@@ -119,14 +119,14 @@ const CarouselPage = () => {
         <h2 className="text-2xl font-semibold">Usage</h2>
         <ComponentDemo code={usageCode}>
           <Carousel variant="light" size="md" showArrows showDots>
-            <div className="h-56 flex items-center justify-center bg-indigo-500 text-white text-2xl font-bold">
-              Slide 1 — Smooth GSAP Track
+            <div className="h-56 px-12 flex items-center justify-center bg-indigo-500 text-white text-xl sm:text-2xl font-bold text-center">
+              Slide 1: Smooth GSAP Track
             </div>
-            <div className="h-56 flex items-center justify-center bg-emerald-500 text-white text-2xl font-bold">
-              Slide 2 — Arrow &amp; Dot Controls
+            <div className="h-56 px-12 flex items-center justify-center bg-emerald-500 text-white text-xl sm:text-2xl font-bold text-center">
+              Slide 2: Arrow &amp; Dot Controls
             </div>
-            <div className="h-56 flex items-center justify-center bg-amber-500 text-white text-2xl font-bold">
-              Slide 3 — Keyboard Accessible
+            <div className="h-56 px-12 flex items-center justify-center bg-amber-500 text-white text-xl sm:text-2xl font-bold text-center">
+              Slide 3: Keyboard Navigation
             </div>
           </Carousel>
         </ComponentDemo>

@@ -101,7 +101,7 @@ import { Card } from "@/components/Card/Card";
         >
           Layout
         </p>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-gray-600 dark:text-zinc-400">
           Flexible flex/grid container and page-shell primitive with header,
           sidebar, and footer slots.
         </p>

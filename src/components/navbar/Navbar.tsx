@@ -49,6 +49,7 @@ export interface NavbarProps
   links?: NavbarLink[];
   actions?: React.ReactNode;
   sticky?: boolean;
+  forceMobile?: boolean;
 }
 
 const Navbar = forwardRef<HTMLElement, NavbarProps>(
@@ -64,6 +65,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
       links = [],
       actions,
       sticky = false,
+      forceMobile = false,
       children,
       ...props
     },
@@ -119,14 +121,18 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
             </div>
 
             {links.length > 0 && (
-              <div className="hidden md:flex items-center gap-6">
+              <div
+                className={
+                  forceMobile ? "hidden" : "hidden md:flex items-center gap-6"
+                }
+              >
                 {links.map((link) => (
                   <a
                     key={link.label}
                     href={link.href}
                     onClick={link.onClick}
                     className={cn(
-                      "text-sm font-medium transition-opacity hover:opacity-80",
+                      "text-sm font-medium transition-opacity hover:opacity-80 whitespace-nowrap",
                       link.active &&
                         "underline underline-offset-4 font-semibold"
                     )}
@@ -139,7 +145,13 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
 
             <div className="flex items-center gap-3">
               {actions && (
-                <div className="hidden md:flex items-center gap-2">
+                <div
+                  className={
+                    forceMobile
+                      ? "hidden"
+                      : "hidden md:flex items-center gap-2"
+                  }
+                >
                   {actions}
                 </div>
               )}
@@ -150,7 +162,10 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
                   aria-label="Toggle navigation menu"
                   aria-expanded={mobileOpen}
                   onClick={() => setMobileOpen((prev) => !prev)}
-                  className="md:hidden p-1.5 rounded-md hover:bg-black/10 transition-colors cursor-pointer"
+                  className={cn(
+                    "p-1.5 rounded-md hover:bg-black/10 transition-colors cursor-pointer",
+                    !forceMobile && "md:hidden"
+                  )}
                 >
                   {mobileOpen ? <X size={20} /> : <Menu size={20} />}
                 </button>
@@ -160,12 +175,13 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
             {mobileOpen && (
               <div
                 className={cn(
-                  "absolute top-full left-0 right-0 mt-2 p-4 rounded-md border flex flex-col gap-3 md:hidden z-50 shadow-lg",
+                  "absolute top-full left-0 right-0 mt-2 p-4 rounded-md border flex flex-col gap-3 z-50 shadow-lg",
+                  !forceMobile && "md:hidden",
                   variant === "dark"
                     ? "bg-slate-900 text-white border-slate-700"
                     : variant === "primary"
                     ? "bg-indigo-600 text-white border-indigo-500"
-                    : "bg-white text-gray-800 border-gray-200"
+                    : "bg-white text-gray-800 border-gray-200 dark:bg-zinc-900 dark:text-zinc-100 dark:border-zinc-700"
                 )}
               >
                 {links.map((link) => (

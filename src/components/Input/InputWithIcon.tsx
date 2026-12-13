@@ -82,7 +82,7 @@ export const InputWithIcon = React.forwardRef<HTMLInputElement, Props>(
           ref={ref}
           {...props}
           className={cn(
-            "rounded-xl border border-gray-300 bg-white shadow-sm hover:border-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200",
+            "rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm hover:border-gray-400 dark:hover:border-zinc-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-500/30 transition-all duration-200",
             paddingClass,
             className
           )}

@@ -13,7 +13,7 @@ const cardVariants = cva(
         light: "bg-white text-gray-800 shadow-lg hover:shadow-xl",
         dark: "bg-slate-800 text-white shadow-md hover:shadow-lg",
         outline:
-          "border border-gray-300 bg-transparent text-gray-800 dark:border-gray-700",
+          "border border-gray-300 bg-transparent text-gray-800 dark:border-zinc-700 dark:text-zinc-100",
       },
       // hoverEffect: {
       //   none: "",
@@ -70,7 +70,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
     const Comp = asChild ? Slot : "div";
     const cardRef = useRef<HTMLDivElement | null>(null);
 
-    // 🧠 Mouse Handlers
+    // Mouse Handlers
     // const handleMouseEnter = () => {
     //   const el = cardRef.current;
     //   if (!el) return;
@@ -151,7 +151,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
         )}
 
         {description && (
-          <p className="text-gray-500 mb-4 text-[inherit]">{description}</p>
+          <p className="text-gray-500 dark:text-zinc-400 mb-4 text-[inherit]">{description}</p>
         )}
 
         {children}

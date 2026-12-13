@@ -68,7 +68,7 @@ import { Button } from "@/components/Button/Button";
         >
           Tooltip
         </p>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-gray-600 dark:text-zinc-400">
           Displays contextual information on hover or focus with smooth GSAP
           transitions.
         </p>

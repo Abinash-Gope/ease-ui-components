@@ -101,7 +101,7 @@ import { Button } from "@/components/Button/Button";
         >
           Navbar
         </p>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-gray-600 dark:text-zinc-400">
           Displays a responsive navigation bar with variants, sizes, and GSAP
           animations.
         </p>
@@ -126,7 +126,7 @@ import { Button } from "@/components/Button/Button";
                 </Button>
               }
             />
-            <p className="text-xs text-center text-gray-600">
+            <p className="text-xs text-center text-gray-600 dark:text-zinc-400">
               Active link: <span className="font-semibold">{activeTab}</span>
             </p>
           </div>

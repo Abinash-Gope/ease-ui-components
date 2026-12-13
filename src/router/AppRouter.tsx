@@ -2,6 +2,8 @@ import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import HomeLayout from "../layouts/HomeLayout";
 import ComponentLayout from "../layouts/ComponentLayout";
 import HomePage from "../pages/HomePage";
+import AboutPage from "../pages/AboutPage";
+import TemplatesPage from "../pages/TemplatesPage";
 import ButtonPage from "../pages/components/ButtonPage";
 import CardPage from "@/pages/components/CardPage";
 import ModalPage from "@/pages/components/ModalPage";
@@ -22,6 +24,14 @@ const AppRouter = ({}: Props) => {
         {
           index: true,
           element: <HomePage />,
+        },
+        {
+          path: "about",
+          element: <AboutPage />,
+        },
+        {
+          path: "templates",
+          element: <TemplatesPage />,
         },
         {
           path: "components",

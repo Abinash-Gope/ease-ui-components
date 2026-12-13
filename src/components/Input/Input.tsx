@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/libs/utils";
 
 const inputVariants = cva(
-  "w-full rounded-md focus:outline-none shadow-sm transition-all duration-150 bg-white placeholder:text-gray-400",
+  "w-full rounded-md border focus:outline-none shadow-sm transition-all duration-150 bg-white text-gray-900 placeholder:text-gray-400 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500",
   // w-full bg-transparent border-b border-gray-500 pb-2 pt-6 focus:outline-none transition-all
   {
     variants: {
@@ -14,14 +14,14 @@ const inputVariants = cva(
       },
       tone: {
         default:
-          "border-gray-300 focus:ring-2 focus:ring-blue-400 focus:border-blue-400",
+          "border-gray-300 dark:border-zinc-700 focus:ring-2 focus:ring-blue-400 focus:border-blue-400",
         error:
           "border-red-400 focus:ring-2 focus:ring-red-400 focus:border-red-400",
         success:
           "border-green-400 focus:ring-2 focus:ring-green-400 focus:border-green-400",
       },
       disabled: {
-        true: "bg-gray-100 text-gray-400 cursor-not-allowed opacity-80",
+        true: "bg-gray-100 text-gray-400 dark:bg-zinc-800 dark:text-zinc-500 cursor-not-allowed opacity-80",
       },
     },
     defaultVariants: {
@@ -67,7 +67,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-medium text-gray-700"
+            className="text-sm font-medium text-gray-700 dark:text-zinc-300"
           >
             {label}
           </label>
@@ -82,7 +82,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {error ? (
           <p className="text-sm text-red-500">{error}</p>
         ) : hint ? (
-          <p className="text-sm text-gray-500">{hint}</p>
+          <p className="text-sm text-gray-500 dark:text-zinc-400">{hint}</p>
         ) : null}
       </div>
     );

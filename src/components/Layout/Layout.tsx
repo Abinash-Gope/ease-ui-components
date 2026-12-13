@@ -11,7 +11,7 @@ const layoutVariants = cva("w-full transition-all", {
       light: "bg-white text-gray-800 border border-gray-200 rounded-lg shadow-sm",
       dark: "bg-slate-900 text-white border border-slate-700 rounded-lg shadow-md",
       outline:
-        "bg-transparent text-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg",
+        "bg-transparent text-gray-800 border border-gray-300 dark:text-zinc-100 dark:border-zinc-700 rounded-lg",
     },
     display: {
       flex: "flex",
@@ -79,6 +79,7 @@ export interface LayoutProps
   header?: React.ReactNode;
   sidebar?: React.ReactNode;
   footer?: React.ReactNode;
+  forceMobile?: boolean;
 }
 
 const Layout = React.forwardRef<HTMLDivElement, LayoutProps>(
@@ -99,6 +100,7 @@ const Layout = React.forwardRef<HTMLDivElement, LayoutProps>(
       header,
       sidebar,
       footer,
+      forceMobile = false,
       children,
       ...props
     },
@@ -155,9 +157,21 @@ const Layout = React.forwardRef<HTMLDivElement, LayoutProps>(
                 {header}
               </header>
             )}
-            <div className="flex flex-1 flex-col md:flex-row">
+            <div
+              className={
+                forceMobile
+                  ? "flex flex-1 flex-col"
+                  : "flex flex-1 flex-col md:flex-row"
+              }
+            >
               {sidebar && (
-                <aside className="w-full md:w-60 shrink-0 border-b md:border-b-0 md:border-r border-current/15 p-4">
+                <aside
+                  className={
+                    forceMobile
+                      ? "w-full shrink-0 border-b border-current/15 p-4"
+                      : "w-full md:w-60 shrink-0 border-b md:border-b-0 md:border-r border-current/15 p-4"
+                  }
+                >
                   {sidebar}
                 </aside>
               )}

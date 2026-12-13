@@ -14,7 +14,7 @@ const carouselVariants = cva(
         light: "bg-white text-gray-800 border border-gray-200 shadow-md",
         dark: "bg-slate-900 text-white border border-slate-700 shadow-lg",
         outline:
-          "bg-transparent text-gray-800 border border-gray-300 dark:border-gray-700",
+          "bg-transparent text-gray-800 border border-gray-300 dark:text-zinc-100 dark:border-zinc-700",
       },
       size: {
         sm: "w-full max-w-md",
