@@ -213,7 +213,7 @@ export function Example() {
               color: "var(--muted-color)",
             }}
           >
-            <span>8 component families ready</span>
+            <span>14 component families ready</span>
             <button
               type="button"
               onClick={() => navigate("/components/button")}
@@ -804,6 +804,12 @@ export function Example() {
             "Carousel",
             "Tooltip",
             "Layout",
+            "Accordion",
+            "Alert",
+            "Badge",
+            "Tabs",
+            "Switch",
+            "Progress",
           ].map((item) => (
             <button
               key={item}

@@ -12,6 +12,12 @@ import NavbarPage from "@/pages/components/NavbarPage";
 import CarouselPage from "@/pages/components/CarouselPage";
 import TooltipPage from "@/pages/components/TooltipPage";
 import LayoutPage from "@/pages/components/LayoutPage";
+import AccordionPage from "@/pages/components/AccordionPage";
+import AlertPage from "@/pages/components/AlertPage";
+import BadgePage from "@/pages/components/BadgePage";
+import TabsPage from "@/pages/components/TabsPage";
+import SwitchPage from "@/pages/components/SwitchPage";
+import ProgressPage from "@/pages/components/ProgressPage";
 
 type Props = {};
 
@@ -72,6 +78,30 @@ const AppRouter = ({}: Props) => {
             {
               path: "layout",
               element: <LayoutPage />,
+            },
+            {
+              path: "accordion",
+              element: <AccordionPage />,
+            },
+            {
+              path: "alert",
+              element: <AlertPage />,
+            },
+            {
+              path: "badge",
+              element: <BadgePage />,
+            },
+            {
+              path: "tabs",
+              element: <TabsPage />,
+            },
+            {
+              path: "switch",
+              element: <SwitchPage />,
+            },
+            {
+              path: "progress",
+              element: <ProgressPage />,
             },
           ],
         },

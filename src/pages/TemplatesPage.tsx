@@ -16,6 +16,12 @@ import { Layout } from "@/components/Layout";
 import { Modal } from "@/components/Modal/Modal";
 import { Navbar as EaseNavbar } from "@/components/navbar";
 import { Tooltip } from "@/components/Tooltip";
+import { Accordion } from "@/components/Accordion";
+import { Alert } from "@/components/Alert";
+import { Badge } from "@/components/Badge";
+import { Progress } from "@/components/Progress";
+import { Switch } from "@/components/Switch";
+import { Tabs } from "@/components/Tabs";
 import CodeBlock from "@/components/Personal/CodeBlock";
 
 type TemplateCategory = "All" | "Marketing" | "Auth" | "Dashboard" | "Forms";
@@ -183,6 +189,27 @@ const TemplatesPage = () => {
   const [workspaceName, setWorkspaceName] = useState("Acme Studio");
   const [notes, setNotes] = useState("Monthly team billing and component access.");
   const [formModalOpen, setFormModalOpen] = useState(false);
+
+  // Template 5: Pricing & FAQ state
+  const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
+
+  // Template 6: Notification Preferences state
+  const [emailAlerts, setEmailAlerts] = useState(true);
+  const [pushAlerts, setPushAlerts] = useState(true);
+  const [digestAlerts, setDigestAlerts] = useState(false);
+  const [prefsSaved, setPrefsSaved] = useState(false);
+
+  // Template 7: Project Progress Tracker state
+  const [trackerTab, setTrackerTab] = useState<"active" | "completed">("active");
+  const [apiProgress, setApiProgress] = useState(70);
+  const [uiProgress, setUiProgress] = useState(45);
+
+  // Template 8: Onboarding Checklist state
+  const [stepInstall, setStepInstall] = useState(true);
+  const [stepTheme, setStepTheme] = useState(true);
+  const [stepDeploy, setStepDeploy] = useState(false);
+  const onboardingDoneCount = [stepInstall, stepTheme, stepDeploy].filter(Boolean).length;
+  const onboardingPercent = Math.round((onboardingDoneCount / 3) * 100);
 
   const handleAuthSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -360,6 +387,106 @@ export function SettingsFormTemplate() {
         onDone={() => setSaved(false)}
       />
     </>
+  );
+}`;
+
+  const pricingCode = `import { useState } from "react";
+import { Tabs, Layout, Card, Badge, Button, Accordion } from "dev-ease-ui";
+
+export function PricingFaqTemplate() {
+  const [billing, setBilling] = useState("monthly");
+
+  return (
+    <div className="space-y-8">
+      <Tabs
+        variant="pill"
+        value={billing}
+        onValueChange={setBilling}
+        items={[
+          { id: "monthly", label: "Monthly", content: null },
+          { id: "annual", label: "Annual (Save 20%)", content: null },
+        ]}
+      />
+      <Layout display="grid" columns={3} gap="md">
+        <Card title="Starter" description={billing === "monthly" ? "$0 / month" : "$0 / year"} size="sm" footer={<Button size="sm" variant="outline">Start Free</Button>} />
+        <Card title="Pro" description={billing === "monthly" ? "$19 / month" : "$180 / year"} size="sm" footer={<Button size="sm" variant="primary">Upgrade</Button>} />
+        <Card title="Team" description={billing === "monthly" ? "$49 / month" : "$468 / year"} size="sm" footer={<Button size="sm" variant="dark">Contact Sales</Button>} />
+      </Layout>
+      <Accordion
+        items={[
+          { id: "q1", title: "Can I switch plans later?", content: "Yes, upgrade or downgrade anytime." },
+          { id: "q2", title: "Is dark mode included?", content: "All components support light and dark themes." },
+        ]}
+      />
+    </div>
+  );
+}`;
+
+  const notificationsCode = `import { useState } from "react";
+import { Layout, Switch, Alert, Button } from "dev-ease-ui";
+
+export function NotificationPrefsTemplate() {
+  const [email, setEmail] = useState(true);
+  const [push, setPush] = useState(true);
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <Layout variant="light" padding="lg" gap="md" className="max-w-lg mx-auto">
+      <h3 className="text-lg font-semibold">Notification Preferences</h3>
+      {saved && <Alert variant="success" title="Preferences saved" dismissible onDismiss={() => setSaved(false)} />}
+      <Switch label="Email updates" description="Product releases and changelogs" checked={email} onCheckedChange={setEmail} />
+      <Switch label="Security alerts" description="Sign-in notifications" variant="success" checked={push} onCheckedChange={setPush} />
+      <Button size="sm" variant="primary" onClick={() => setSaved(true)}>Save Preferences</Button>
+    </Layout>
+  );
+}`;
+
+  const trackerCode = `import { useState } from "react";
+import { Tabs, Card, Badge, Progress, Button, Tooltip } from "dev-ease-ui";
+
+export function ProjectTrackerTemplate() {
+  const [progress, setProgress] = useState(70);
+
+  return (
+    <div className="space-y-4">
+      <Tabs
+        variant="underline"
+        items={[
+          {
+            id: "active",
+            label: "Active",
+            content: (
+              <Card size="sm" title="API Integration" footer={<Tooltip content="Advance progress"><Button size="sm" onClick={() => setProgress((p) => Math.min(100, p + 10))}>+10%</Button></Tooltip>}>
+                <div className="space-y-3">
+                  <Badge variant="primary" dot>In Progress</Badge>
+                  <Progress value={progress} showValue />
+                </div>
+              </Card>
+            ),
+          },
+          { id: "completed", label: "Completed", content: <Card size="sm" title="Auth Flow"><Badge variant="success">Done</Badge></Card> },
+        ]}
+      />
+    </div>
+  );
+}`;
+
+  const onboardingCode = `import { useState } from "react";
+import { Layout, Progress, Switch, Accordion, Alert } from "dev-ease-ui";
+
+export function OnboardingTemplate() {
+  const [step1, setStep1] = useState(true);
+  const [step2, setStep2] = useState(false);
+  const percent = Math.round(([step1, step2].filter(Boolean).length / 2) * 100);
+
+  return (
+    <Layout variant="light" padding="lg" gap="md" className="max-w-xl mx-auto">
+      <Progress label="Workspace setup" value={percent} showValue variant={percent === 100 ? "success" : "primary"} />
+      {percent === 100 && <Alert variant="success" title="Setup complete" description="Your workspace is ready." />}
+      <Switch label="Install dev-ease-ui" checked={step1} onCheckedChange={setStep1} />
+      <Switch label="Configure dark mode" checked={step2} onCheckedChange={setStep2} />
+      <Accordion items={[{ id: "help", title: "Need setup help?", content: "Import style.css in main.tsx." }]} />
+    </Layout>
   );
 }`;
 
@@ -733,6 +860,428 @@ export function SettingsFormTemplate() {
                     Save Changes
                   </Button>
                 </div>
+              </Layout>
+            )}
+          </TemplateFrame>
+        )}
+
+        {showSection("Marketing") && (
+          <TemplateFrame
+            title="Pricing & FAQ"
+            category="Marketing"
+            description="Billing switcher using Tabs, Card tiers with Badge labels, and an interactive FAQ Accordion."
+            code={pricingCode}
+          >
+            {(isMobile) => (
+              <div className="space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-xl font-bold">Simple pricing</h3>
+                    <p className="text-xs opacity-75">
+                      Switch between monthly and annual billing
+                    </p>
+                  </div>
+                  <Tabs
+                    variant={surface === "dark" ? "dark" : "pill"}
+                    size="sm"
+                    value={billing}
+                    onValueChange={(val) =>
+                      setBilling(val as "monthly" | "annual")
+                    }
+                    items={[
+                      { id: "monthly", label: "Monthly", content: null },
+                      { id: "annual", label: "Annual (-20%)", content: null },
+                    ]}
+                    className="w-auto space-y-0"
+                  />
+                </div>
+
+                <Layout display="grid" columns={isMobile ? 1 : 3} gap="md">
+                  <Card
+                    variant={surface}
+                    size="sm"
+                    title="Starter"
+                    description={
+                      billing === "monthly" ? "$0 / month" : "$0 / year"
+                    }
+                    hoverAnimation="scale"
+                    footer={
+                      <Button size="sm" variant="outline" hoverAnimation="none">
+                        Start Free
+                      </Button>
+                    }
+                  >
+                    <Badge variant="default">Personal</Badge>
+                  </Card>
+
+                  <Card
+                    variant={surface}
+                    size="sm"
+                    title="Pro"
+                    description={
+                      billing === "monthly" ? "$19 / month" : "$180 / year"
+                    }
+                    hoverAnimation="scale"
+                    footer={
+                      <Button size="sm" variant="primary" hoverAnimation="scale">
+                        Upgrade
+                      </Button>
+                    }
+                  >
+                    <Badge variant="primary" dot>
+                      Popular
+                    </Badge>
+                  </Card>
+
+                  <Card
+                    variant={surface}
+                    size="sm"
+                    title="Team"
+                    description={
+                      billing === "monthly" ? "$49 / month" : "$468 / year"
+                    }
+                    hoverAnimation="scale"
+                    footer={
+                      <Button size="sm" variant="dark" hoverAnimation="none">
+                        Contact Sales
+                      </Button>
+                    }
+                  >
+                    <Badge variant="success">Multi-seat</Badge>
+                  </Card>
+                </Layout>
+
+                <Accordion
+                  variant={surface}
+                  defaultOpenIds={["q1"]}
+                  items={[
+                    {
+                      id: "q1",
+                      title: "Can I switch plans later?",
+                      content:
+                        "Yes, you can upgrade, downgrade, or cancel your plan anytime.",
+                    },
+                    {
+                      id: "q2",
+                      title: "Is dark mode included?",
+                      content:
+                        "Every EaseUI component ships with light and dark styling out of the box.",
+                    },
+                  ]}
+                />
+              </div>
+            )}
+          </TemplateFrame>
+        )}
+
+        {showSection("Forms") && (
+          <TemplateFrame
+            title="Notification Preferences"
+            category="Forms"
+            description="Preferences panel using Layout, Switch toggles, dismissible Alert feedback, and action Buttons."
+            code={notificationsCode}
+          >
+            {() => (
+              <Layout
+                variant={surface}
+                padding="md"
+                gap="md"
+                className="max-w-lg mx-auto sm:p-8"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-semibold">
+                    Notification Preferences
+                  </h3>
+                  <Badge variant="outline">Account</Badge>
+                </div>
+
+                {prefsSaved && (
+                  <Alert
+                    variant="success"
+                    title="Preferences saved"
+                    description="Your notification settings have been updated."
+                    dismissible
+                    onDismiss={() => setPrefsSaved(false)}
+                  />
+                )}
+
+                <div className="flex flex-col gap-4 py-1">
+                  <Switch
+                    label="Email updates"
+                    description="Product releases and changelog notes"
+                    checked={emailAlerts}
+                    onCheckedChange={(v) => {
+                      setEmailAlerts(v);
+                      setPrefsSaved(false);
+                    }}
+                  />
+                  <Switch
+                    label="Security alerts"
+                    description="Sign-in notifications and key changes"
+                    variant="success"
+                    checked={pushAlerts}
+                    onCheckedChange={(v) => {
+                      setPushAlerts(v);
+                      setPrefsSaved(false);
+                    }}
+                  />
+                  <Switch
+                    label="Weekly digest"
+                    description="Summary of team activity every Monday"
+                    checked={digestAlerts}
+                    onCheckedChange={(v) => {
+                      setDigestAlerts(v);
+                      setPrefsSaved(false);
+                    }}
+                  />
+                </div>
+
+                <div className="flex flex-wrap justify-end gap-3 pt-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    hoverAnimation="none"
+                    onClick={() => {
+                      setEmailAlerts(true);
+                      setPushAlerts(true);
+                      setDigestAlerts(false);
+                      setPrefsSaved(false);
+                    }}
+                  >
+                    Reset
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="primary"
+                    hoverAnimation="scale"
+                    onClick={() => setPrefsSaved(true)}
+                  >
+                    Save Preferences
+                  </Button>
+                </div>
+              </Layout>
+            )}
+          </TemplateFrame>
+        )}
+
+        {showSection("Dashboard") && (
+          <TemplateFrame
+            title="Project Progress Tracker"
+            category="Dashboard"
+            description="Track milestones with Tabs, Cards, Badges, interactive Progress bars, and Tooltip controls."
+            code={trackerCode}
+          >
+            {(isMobile) => (
+              <Tabs
+                variant="underline"
+                value={trackerTab}
+                onValueChange={(v) =>
+                  setTrackerTab(v as "active" | "completed")
+                }
+                items={[
+                  {
+                    id: "active",
+                    label: "Active Milestones",
+                    content: (
+                      <div
+                        className={
+                          isMobile
+                            ? "grid grid-cols-1 gap-4"
+                            : "grid grid-cols-1 sm:grid-cols-2 gap-4"
+                        }
+                      >
+                        <Card
+                          variant={surface}
+                          size="sm"
+                          title="API Integration"
+                          hoverAnimation="none"
+                          footer={
+                            <div className="flex gap-2">
+                              <Tooltip content="Increase by 10%" position="bottom">
+                                <Button
+                                  size="sm"
+                                  variant="primary"
+                                  hoverAnimation="none"
+                                  onClick={() =>
+                                    setApiProgress((p) => Math.min(100, p + 10))
+                                  }
+                                >
+                                  +10%
+                                </Button>
+                              </Tooltip>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                hoverAnimation="none"
+                                onClick={() => setApiProgress(40)}
+                              >
+                                Reset
+                              </Button>
+                            </div>
+                          }
+                        >
+                          <div className="space-y-3">
+                            <Badge
+                              variant={apiProgress === 100 ? "success" : "primary"}
+                              dot
+                            >
+                              {apiProgress === 100 ? "Done" : "In Progress"}
+                            </Badge>
+                            <Progress
+                              value={apiProgress}
+                              showValue
+                              variant={
+                                apiProgress === 100 ? "success" : "primary"
+                              }
+                            />
+                          </div>
+                        </Card>
+
+                        <Card
+                          variant={surface}
+                          size="sm"
+                          title="UI Polish"
+                          hoverAnimation="none"
+                          footer={
+                            <div className="flex gap-2">
+                              <Tooltip content="Increase by 15%" position="bottom">
+                                <Button
+                                  size="sm"
+                                  variant="primary"
+                                  hoverAnimation="none"
+                                  onClick={() =>
+                                    setUiProgress((p) => Math.min(100, p + 15))
+                                  }
+                                >
+                                  +15%
+                                </Button>
+                              </Tooltip>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                hoverAnimation="none"
+                                onClick={() => setUiProgress(45)}
+                              >
+                                Reset
+                              </Button>
+                            </div>
+                          }
+                        >
+                          <div className="space-y-3">
+                            <Badge
+                              variant={uiProgress === 100 ? "success" : "warning"}
+                              dot
+                            >
+                              {uiProgress === 100 ? "Done" : "Review"}
+                            </Badge>
+                            <Progress
+                              value={uiProgress}
+                              showValue
+                              variant={
+                                uiProgress === 100 ? "success" : "warning"
+                              }
+                            />
+                          </div>
+                        </Card>
+                      </div>
+                    ),
+                  },
+                  {
+                    id: "completed",
+                    label: "Completed",
+                    content: (
+                      <Card
+                        variant={surface}
+                        size="sm"
+                        title="Authentication Flow"
+                        description="All login and signup screens verified."
+                        hoverAnimation="none"
+                      >
+                        <div className="space-y-3">
+                          <Badge variant="success" dot>
+                            Completed
+                          </Badge>
+                          <Progress value={100} showValue variant="success" />
+                        </div>
+                      </Card>
+                    ),
+                  },
+                ]}
+              />
+            )}
+          </TemplateFrame>
+        )}
+
+        {showSection("Dashboard") && (
+          <TemplateFrame
+            title="Onboarding Checklist"
+            category="Dashboard"
+            description="Interactive setup checklist combining Progress, Switch step toggles, Accordion help, and Alert."
+            code={onboardingCode}
+          >
+            {() => (
+              <Layout
+                variant={surface}
+                padding="md"
+                gap="md"
+                className="max-w-xl mx-auto sm:p-8"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-semibold">Workspace Setup</h3>
+                  <Badge
+                    variant={onboardingPercent === 100 ? "success" : "primary"}
+                  >
+                    {onboardingDoneCount} / 3 complete
+                  </Badge>
+                </div>
+
+                <Progress
+                  label="Completion"
+                  value={onboardingPercent}
+                  showValue
+                  variant={onboardingPercent === 100 ? "success" : "primary"}
+                  size="lg"
+                />
+
+                {onboardingPercent === 100 && (
+                  <Alert
+                    variant="success"
+                    title="Setup complete"
+                    description="All onboarding steps are finished."
+                  />
+                )}
+
+                <div className="flex flex-col gap-3 py-1">
+                  <Switch
+                    label="Install dev-ease-ui"
+                    checked={stepInstall}
+                    onCheckedChange={setStepInstall}
+                  />
+                  <Switch
+                    label="Configure dark mode tokens"
+                    checked={stepTheme}
+                    onCheckedChange={setStepTheme}
+                  />
+                  <Switch
+                    label="Deploy production build"
+                    variant="success"
+                    checked={stepDeploy}
+                    onCheckedChange={setStepDeploy}
+                  />
+                </div>
+
+                <Accordion
+                  variant={surface === "dark" ? "dark" : "outline"}
+                  size="sm"
+                  items={[
+                    {
+                      id: "help",
+                      title: "Need help getting started?",
+                      content:
+                        "Run npm install dev-ease-ui and import dev-ease-ui/style.css in src/main.tsx.",
+                    },
+                  ]}
+                />
               </Layout>
             )}
           </TemplateFrame>

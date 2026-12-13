@@ -13,6 +13,12 @@ const COMPONENT_ROUTES = [
   { name: "Carousel", path: "/components/carousel", category: "Media" },
   { name: "Tooltip", path: "/components/tooltip", category: "Overlay" },
   { name: "Layout", path: "/components/layout", category: "Structure" },
+  { name: "Accordion", path: "/components/accordion", category: "Display" },
+  { name: "Alert", path: "/components/alert", category: "Feedback" },
+  { name: "Badge", path: "/components/badge", category: "Display" },
+  { name: "Tabs", path: "/components/tabs", category: "Navigation" },
+  { name: "Switch", path: "/components/switch", category: "Forms" },
+  { name: "Progress", path: "/components/progress", category: "Feedback" },
 ];
 
 const Navbar = () => {

@@ -18,6 +18,12 @@ const ComponentLayout = ({}: Props) => {
     "Carousel",
     "Tooltip",
     "Layout",
+    "Accordion",
+    "Alert",
+    "Badge",
+    "Tabs",
+    "Switch",
+    "Progress",
   ];
 
   const handleNavigate = (slug: string) => {

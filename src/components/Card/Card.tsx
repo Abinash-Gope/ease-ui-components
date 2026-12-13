@@ -6,7 +6,7 @@ import { hoverAnimations } from "@/libs/animations/hoverAnimation";
 import gsap from "gsap";
 
 const cardVariants = cva(
-  "rounded-lg transition-all duration-300 cursor-pointer overflow-hidden",
+  "rounded-lg transition-all duration-300 cursor-pointer",
   {
     variants: {
       variant: {

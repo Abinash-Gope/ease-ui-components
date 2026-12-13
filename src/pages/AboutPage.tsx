@@ -12,6 +12,12 @@ const COMPONENTS = [
   { name: "Carousel", path: "/components/carousel", desc: "GSAP slide track with arrows, dots, autoplay, and keyboard nav." },
   { name: "Tooltip", path: "/components/tooltip", desc: "4-direction hover and focus tooltips with smooth transitions." },
   { name: "Layout", path: "/components/layout", desc: "Flex, grid, and app-shell containers with header, sidebar, and footer." },
+  { name: "Accordion", path: "/components/accordion", desc: "Collapsible FAQ and disclosure sections with single or multiple open panels." },
+  { name: "Alert", path: "/components/alert", desc: "Contextual info, success, warning, and error banners with dismiss support." },
+  { name: "Badge", path: "/components/badge", desc: "Status indicators, dot pills, and removable tag chips." },
+  { name: "Tabs", path: "/components/tabs", desc: "Switchable pill, underline, and dark panel tabs with GSAP transitions." },
+  { name: "Switch", path: "/components/switch", desc: "Accessible boolean toggle switches with label and description support." },
+  { name: "Progress", path: "/components/progress", desc: "Animated progress bars with semantic variants and percentage labels." },
 ];
 
 const STACK = [
